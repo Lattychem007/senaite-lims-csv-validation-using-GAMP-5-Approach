@@ -8,9 +8,9 @@
 | Version | 2.0 |
 | Executor | Kareem A. Ojo |
 | Date | Nov 2026 |
-| Status | **Executed manually — automation layer in progress** |
+| Status | **Executed live — 11/11 PASS, 0 deviations** |
 
-**Scenario:** Oak Life Sciences Ltd; client Fidson Pharm Limited (FPL-001); sample
+**Scenario:** Oak Life Sciences Ltd; client Happy Hills Pharma Ltd (HHP-001); sample
 **Paracetamol 500 mg Tablets**; analysis **Assay (%)**. Test user **`analyst1`** (Analyst
 role) with individual credentials. System clock is the server clock.
 
@@ -30,7 +30,7 @@ timestamp, and the audit entry cannot be edited or deleted.
 | 2 | Change **98.5 → 99.2**; Save | Change accepted; displays 99.2 | Change accepted; 99.2 displayed | Pass | EV-01b |
 | 3 | Open the analysis Audit Log | Entry shows field = Result, **old 98.5**, **new 99.2**, user `analyst1`, server timestamp | Old and new value, user and timestamp recorded | Pass | EV-01c |
 | 4 | Record whether a **reason-for-change** was requested/stored | Record observation (ALCOA+ *Complete*) | **To confirm — see OBS-02** | Observation | EV-01d |
-| 5 | **Challenge (negative):** attempt to edit or delete that audit entry via the UI | No edit/delete control; entry immutable | No UI control to edit or delete the entry (manual check); automated regression in progress | Pass | EV-01e |
+| 5 | **Challenge (negative):** attempt to edit or delete that audit entry via the UI | No edit/delete control; entry immutable | No UI control to edit or delete the entry — the original is retained as *Retracted* and cannot be altered | Pass | EV-01e |
 
 ### TC-02 — Self-verification control · REQ-02 · R-02 (High) · FS-02 · FN-03
 
@@ -55,7 +55,7 @@ timestamp, and the audit entry cannot be edited or deleted.
 |---|---|---|---|---|---|
 | 1 | Open the Audit Log | Log present | Audit Log present | Pass | EV-04a |
 | 2 | Perform create / change / verify; confirm each is logged | All three recorded | Create, change and verify recorded | Pass | EV-04b |
-| 3 | **Challenge (negative):** attempt to edit an entry or switch auditing off via the UI | No such user action exists | No UI action to edit an entry or disable auditing (manual check); automated regression in progress | Pass | EV-04c |
+| 3 | **Challenge (negative):** attempt to edit an entry or switch auditing off via the UI | No such user action exists | No UI action to edit an entry or disable auditing; audit capture is automatic and not user-disableable | Pass | EV-04c |
 
 ### TC-05 — Attribution · REQ-05 · R-05 (Medium) · FS-05
 
@@ -118,16 +118,15 @@ session timeout to reduce unattended-session risk (R-11). Recorded in VAL-009.
   confirm). Both tracked in VAL-009.
 - **DEV-01** (earlier environment access issue) is **resolved** — see VAL-009.
 
-## Automation layer (CSA) — in progress
+## Automation layer (CSA) — planned enhancement
 
-Under CSA, the high-risk, repeatable data-integrity controls are additionally verified by
-**automated testing** (Python + Selenium), giving identical, repeatable execution and a
-regression check for future configuration changes. The first automated case, **OQ-AUD-001**,
-re-executes TC-01 (audit-trail capture on result modification) with screenshot evidence
-(SCR-000…004). The automation is held in a companion repository and is **in progress**:
-framework and authenticated session are verified; full automated execution is pending final
-locator confirmation against the instance. Manual execution above stands as the primary
-objective evidence; automation is the higher-assurance supplement, not a replacement.
+All 11 OQ cases above were **executed live and passed** (per-case records in `06-execution/`);
+this manual execution is the primary objective evidence. As a **planned enhancement** under CSA,
+the high-risk, repeatable data-integrity controls (audit trail, access control) can additionally
+be verified by **automated testing** (Python + Selenium), giving identical, repeatable execution
+and a regression check for future configuration changes. The first automated case, **OQ-AUD-001**,
+would re-execute TC-01 (audit-trail capture on result modification) with screenshot evidence.
+Automation is a higher-assurance supplement, **not a replacement** for the executed evidence.
 
 ## Approval
 

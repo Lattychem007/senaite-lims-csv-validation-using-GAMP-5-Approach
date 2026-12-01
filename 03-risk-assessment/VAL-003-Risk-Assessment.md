@@ -112,8 +112,11 @@ and treats detectability as a modifier, which is how risk is actually controlled
 ## 5. Residual risk
 
 After testing, each risk is restated with its outcome and any accepted residual risk,
-completed in VAL-010. Residual risk is **not yet closed** — the validation is in progress and
-the automation layer (high-assurance verification of R-01, R-04, R-06) is ongoing.
+summarised in VAL-010. All 11 OQ cases were executed and passed (0 deviations), so each
+identified risk is **controlled and verified** within the tested scope; residual items are the
+three open production-hardening observations (OBS-01/02/03, VAL-009), none of which affects the
+outcome. The planned automation layer (high-assurance regression of R-01, R-04, R-06) is a
+supplement to this executed evidence.
 
 ## 6. Approval
 

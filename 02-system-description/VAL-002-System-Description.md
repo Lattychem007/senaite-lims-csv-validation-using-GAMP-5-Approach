@@ -30,7 +30,7 @@ it is treated as a system holding **GxP-relevant records** whose integrity, attr
 and traceability must be assured.
 
 **Operating scenario:** Oak Life Sciences Ltd, an independent contract QC laboratory, uses
-SENAITE to record assay testing for its client **Fidson Pharm Limited (client ID FPL-001)**.
+SENAITE to record assay testing for its client **Happy Hills Pharma Ltd (client ID HHP-001)**.
 Representative sample: **Paracetamol 500 mg Tablets**, analysis service **Assay (%)**. This
 single scenario is used consistently across all qualification documents.
 

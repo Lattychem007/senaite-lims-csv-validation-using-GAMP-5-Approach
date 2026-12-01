@@ -5,9 +5,9 @@
 | Field | Value |
 |---|---|
 | Document ID | VAL-009 |
-| Version | 2.0 |
+| Version | 3.0 |
 | Author | Kareem A. Ojo |
-| Date | Nov 2026 |
+| Date | 01-Dec-2026 |
 
 A **deviation** is a departure from planned execution. An **observation** is a finding that
 is not a test failure but warrants a recommendation or follow-up. Each is recorded with an
@@ -24,10 +24,12 @@ impact assessment and status.
 | Obs ID | Description | Assessment | Recommendation | Status |
 |---|---|---|---|---|
 | OBS-01 | "Automatic log-off" configured to 0 (disabled). | Raises residual likelihood on R-11 (unattended-session misuse). Not a failure of REQ-11 (individual login confirmed). | Enable a session timeout appropriate to the lab's SOP. | Open |
-| OBS-02 | Whether the audit trail captures a **reason-for-change** when a result is modified (TC-01 step 4) is to be confirmed. | If no reason is captured, this is an ALCOA+ *Complete* gap to document (not a system failure for REQ-01, which concerns old value + user + timestamp). | Confirm on re-execution; if absent, record as a configuration/limitation finding and assess against the lab's data-integrity policy. | Open |
+| OBS-02 | The retract/re-enter flow did **not require a reason-for-change** in the default configuration (observed at TC-01). | ALCOA+ *Complete* gap — recorded, not a system failure for REQ-01 (which concerns old value + user + timestamp, all captured). | Enable/require a reason-for-change at retraction and assess against the lab's data-integrity SOP. | Open |
+| OBS-03 | A user holding only the **Verifier** role could not open a sample ("Insufficient Privileges"); a base viewing role is required alongside it (observed at TC-06). | Not a failure of REQ-06 — segregation of duties held (Analyst could not verify; Verifier could). A role-configuration finding. | Define verifier profiles as **LabClerk + Verifier** (as used in execution) and document in the user-access SOP. | Open |
 
-## 3. Items to verify on automation / re-execution
+*Also noted (not an observation requiring action):* the **global Auditlog index** ("Enable global Auditlog") was off in this instance, so the system-wide `@@auditlog` view is unavailable and audit is reviewed per object (client/sample/analysis). Per-object audit is complete and immutable; enabling the global index is a production option for cross-object review.
 
-- Immutability of audit entries (TC-01 step 5, TC-04 step 3) under automated regression.
-- Whether self-verification is blocked by default or requires the setting disabled (TC-02).
-- Reason-for-change capture (OBS-02).
+## 3. Status of findings
+
+- **DEV-01** — Closed (environment re-established; previously blocked OQ cases executed and passed).
+- **OBS-01, OBS-02, OBS-03** — Open; all are production-hardening recommendations with **no impact on the validation outcome** (0 test failures). To be dispositioned by the lab against its data-integrity and user-access SOPs.

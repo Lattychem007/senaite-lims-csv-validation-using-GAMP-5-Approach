@@ -11,7 +11,7 @@
 | Scenario | Oak Life Sciences Ltd (independent contract QC laboratory) |
 | Author | Kareem A. Ojo |
 | Date | Nov 2026 (supersedes v1.0, Sept 2026) |
-| Status | **Interim — validation in progress** |
+| Status | **OQ executed — 11/11 PASS, 0 deviations** |
 
 ---
 
@@ -77,7 +77,8 @@ each function determines the kind and depth of testing it receives:
 trail, access control), scripted manual testing is supplemented by **automated testing**
 (Python / Selenium). Under CSA, automated verification is a recognised, higher-assurance
 method for controls that must behave identically every time; it also provides a repeatable
-regression check for future configuration changes. The automation layer is **in progress**
+regression check for future configuration changes. The automation layer is a **planned
+enhancement** that supplements — and does not replace — the executed manual OQ evidence
 (see VAL-007 §Automation and the companion automation repository).
 
 ## 5. Roles and responsibilities

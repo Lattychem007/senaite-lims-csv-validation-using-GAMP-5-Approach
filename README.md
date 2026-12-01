@@ -5,7 +5,11 @@ open-source laboratory information management system) against **GAMP 5 (2nd Edit
 FDA **Computer Software Assurance (CSA)** approach, **EU GMP Annex 11**, **21 CFR Part 11**
 and **ALCOA+** data-integrity principles.
 
-**Author:** Kareem A. Ojo · **Version:** 2.0 · **Status:** Validation in progress (interim)
+**Author:** Kareem A. Ojo · **Version:** 3.0 · **Status:** OQ executed live — **11/11 cases PASS, 0 deviations**
+
+**Scenario:** Oak Life Sciences Ltd (contract QC lab) · client **Happy Hills Pharma Ltd (HHP-001)**,
+contact Lisa Chen · sample **FP-0001**, Paracetamol 500 mg Tablets · analysis Assay (%) ·
+users analyst1 (Analyst), verifier1 (LabClerk + Verifier). Scenario entities are illustrative.
 
 ---
 
@@ -29,8 +33,9 @@ production validation for a regulated client; scenario entities are illustrative
   result), in line with CSA critical thinking.
 - **Data integrity shown, not asserted** — an ALCOA+ assessment maps each principle to a
   control and a test.
-- **Honest execution** — manual OQ complete; one deviation raised and closed; two observations
-  open; the automation layer in progress. The package documents what actually happened.
+- **Honest execution** — OQ executed live against the running instance; all 11 cases passed with
+  a per-case execution record; one deviation raised and closed; three observations open. The
+  package documents what actually happened, including the open configuration findings.
 
 ## System under validation
 
@@ -48,8 +53,11 @@ production validation for a regulated client; scenario entities are illustrative
 Risk (VAL-003) → User Requirement (VAL-004) → Functional Spec (VAL-004B)
    → IQ / OQ with challenge tests (VAL-006 / VAL-007) → Execution + Deviations (VAL-008 / 009)
    → Traceability (VAL-005) → ALCOA+ (VAL-011) → Evidence (VAL-012) → Summary (VAL-010)
-                                   + CSA automation layer (Python/Selenium, in progress)
+                                   + CSA automation layer (Python/Selenium, planned enhancement)
 ```
+
+Per-case execution records (expected vs. actual, acceptance criteria, evidence) are in
+`06-execution/TC-01…TC-11-Execution-Result.md`.
 
 ## The package
 
@@ -65,19 +73,27 @@ Risk (VAL-003) → User Requirement (VAL-004) → Functional Spec (VAL-004B)
 | VAL-007 | [**Operational Qualification (OQ)** — with challenge tests](05-qualification/VAL-007-Operational-Qualification.md) | `05-qualification/` |
 | VAL-008 | [Execution Record](06-execution/VAL-008-Execution-Record.md) | `06-execution/` |
 | VAL-009 | [Deviation & Observation Record](06-execution/VAL-009-Deviation-Record.md) | `06-execution/` |
-| VAL-010 | [Validation Summary Report (interim)](07-summary/VAL-010-Summary-Report.md) | `07-summary/` |
+| VAL-010 | [Validation Summary Report](07-summary/VAL-010-Summary-Report.md) | `07-summary/` |
 | VAL-011 | [**ALCOA+ Data-Integrity Assessment**](08-data-integrity/VAL-011-ALCOA-Assessment.md) | `08-data-integrity/` |
 | VAL-012 | [Evidence Index](09-evidence/VAL-012-Evidence-Index.md) | `09-evidence/` |
 
 ## Execution status
 
-- **IQ (IQ-01…06): executed and passed.**
-- **OQ: executed manually and passed** — all ten in-scope cases, each High-priority control
-  under a challenge/negative test; TC-10 (infrastructure backup) verified by rationale.
-- **Automation layer (CSA): in progress** — `OQ-AUD-001` (audit-trail capture) and
-  access-control regression in Python/Selenium; framework and authenticated session verified,
-  full automated run pending final locator confirmation.
-- **DEV-01: closed.** **OBS-01, OBS-02: open** (see VAL-009).
+| | |
+|---|---|
+| IQ (IQ-01…06) | **6 / 6 executed and passed** |
+| OQ (TC-01…TC-11) | **11 / 11 executed and PASSED** (TC-10 by rationale) |
+| Deviations (test failures) | **0** |
+| Observations open | 3 (OBS-01, OBS-02, OBS-03) |
+
+- Each High-priority control was tested under a **challenge/negative** step. The headline
+  data-integrity finding: a submitted result cannot be silently overwritten — it is **retracted**
+  (original retained as *Retracted*) and re-entered, fully attributed and timestamped.
+- **DEV-01: closed.** **OBS-01** (auto log-off disabled), **OBS-02** (reason-for-change not
+  enforced) and **OBS-03** (Verifier needs a base viewing role) are **open** production-hardening
+  items — none affects the validation outcome (see VAL-009).
+- **Planned enhancement:** a Python/Selenium automation layer (CSA) for the high-risk audit-trail
+  and access-control cases, as a higher-assurance supplement to the executed manual evidence.
 
 ## Standards basis
 

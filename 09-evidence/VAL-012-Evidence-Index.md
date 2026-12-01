@@ -1,41 +1,55 @@
 # VAL-012 — Evidence Index
 
-## SENAITE LIMS 2.6.0
+## SENAITE LIMS 2.6.0 — Oak Life Sciences Ltd
 
 | Field | Value |
 |---|---|
 | Document ID | VAL-012 |
-| Version | 1.0 |
+| Version | 3.0 |
 | Author | Kareem A. Ojo |
-| Date | Nov 2026 |
+| Date | 01-Dec-2026 |
 
-Each piece of objective evidence (screenshot or log) is listed with what it shows and the
-test step it supports. File names are the executor's capture convention; place the image
-files in `09-evidence/` alongside this index.
+Each OQ case was executed live against the running instance. The authoritative, step-by-step
+evidence for every case — expected vs. actual, acceptance criteria and the evidence it rests on —
+is recorded in the per-case execution records in `06-execution/`:
 
-| Evidence ID | Supports | What it shows | File | Captured |
-|---|---|---|---|---|
-| EV-IQ01 | IQ-01 | `pip show senaite.lims` → version 2.6.0 | iq01-version.png | ☐ |
-| EV-IQ02 | IQ-02 | `docker compose ps` → containers running | iq02-containers.png | ☐ |
-| EV-IQ03 | IQ-03 | Dashboard loaded | iq03-dashboard.png | ☐ |
-| EV-IQ04 | IQ-04 | Site initialised | iq04-site.png | ☐ |
-| EV-IQ05 | IQ-05 | Admin login | iq05-login.png | ☐ |
-| EV-IQ06 | IQ-06 | Platform footer (Plone/Zope) | iq06-platform.png | ☐ |
-| EV-01a | TC-01.1 | Assay 98.5, *To be verified* | tc01-before.png | ☐ |
-| EV-01b | TC-01.2 | Result changed 98.5 → 99.2 | tc01-change.png | ☐ |
-| EV-01c | TC-01.3 | Audit log: old/new value, user, timestamp | tc01-auditlog.png | ☐ |
-| EV-01d | TC-01.4 | Reason-for-change state (OBS-02) | tc01-reason.png | ☐ |
-| EV-01e | TC-01.5 | No edit/delete control on audit entry | tc01-immutable.png | ☐ |
-| EV-02a…c | TC-02 | Self-verification setting; submit; blocked self-verify | tc02-*.png | ☐ |
-| EV-03a…b | TC-03 | No hard delete; cancelled record retained | tc03-*.png | ☐ |
-| EV-04a…c | TC-04 | Audit log present; actions logged; no edit/disable | tc04-*.png | ☐ |
-| EV-05 | TC-05 | Named user + timestamp on entries | tc05-attribution.png | ☐ |
-| EV-06a…b | TC-06 | Distinct roles; Analyst blocked from verify | tc06-*.png | ☐ |
-| EV-07a…b | TC-07 | Verified status; silent change blocked | tc07-*.png | ☐ |
-| EV-08 | TC-08 | Result bound to sample ID | tc08-binding.png | ☐ |
-| EV-09 | TC-09 | System timestamp, no edit field | tc09-timestamp.png | ☐ |
-| EV-10 | TC-10 | Backup/recovery rationale note | tc10-rationale.md | ☐ |
-| EV-11 | TC-11 | Individual login required | tc11-auth.png | ☐ |
-| SCR-000…004 | Automation | OQ-AUD-001 Selenium screenshots (login + steps) | automation/evidence/ | ☐ (in progress) |
+| Case | Execution record | Result |
+|---|---|---|
+| TC-01 | `06-execution/TC-01-Execution-Result.md` | PASS |
+| TC-02 | `06-execution/TC-02-Execution-Result.md` | PASS |
+| TC-03 | `06-execution/TC-03-Execution-Result.md` | PASS |
+| TC-04 | `06-execution/TC-04-Execution-Result.md` | PASS |
+| TC-05 | `06-execution/TC-05-Execution-Result.md` | PASS |
+| TC-06 | `06-execution/TC-06-Execution-Result.md` | PASS |
+| TC-07 | `06-execution/TC-07-Execution-Result.md` | PASS |
+| TC-08 | `06-execution/TC-08-Execution-Result.md` | PASS |
+| TC-09 | `06-execution/TC-09-Execution-Result.md` | PASS |
+| TC-10 | `06-execution/TC-10-Execution-Result.md` | PASS (rationale) |
+| TC-11 | `06-execution/TC-11-Execution-Result.md` | PASS |
 
-*Tick each box as the evidence file is added to the repository.*
+## Screenshot evidence
+
+Screenshots referenced by the EV-codes below are captured during execution and filed in this
+`09-evidence/` folder. Each EV-code is simply the label tying a screenshot to the step it supports.
+
+| Evidence ID | Supports | What it shows |
+|---|---|---|
+| EV-IQ01…06 | IQ-01…06 | Version 2.6.0, containers running, dashboard, site initialised, admin login, Plone/Zope platform |
+| EV-01a | TC-01 | Assay result submitted (98.5), status *To be verified* |
+| EV-01b | TC-01 | Result changed via **Retract** — original retained as *Retracted*, retest created |
+| EV-01c | TC-01 | Audit/retract trail: old → new, acting user, timestamp |
+| EV-01d | TC-01 | Reason-for-change not enforced (OBS-02) |
+| EV-02a…c | TC-02 | Self-verification setting disabled; submit; same-user verify blocked |
+| EV-03a…b | TC-03 | No hard-delete control; Cancel retains record; Reinstate recovers it |
+| EV-04a | TC-04 | Audit Log — field-level old → new with Version, Date Modified, Actor, Fullname, Remote IP, Action, Workflow State |
+| EV-04b | TC-04 | No UI control to edit/delete an audit entry or disable auditing |
+| EV-05 | TC-05 | Named user + timestamp (+ source IP) on entries |
+| EV-06a…b | TC-06 | Distinct roles; Analyst cannot verify; verifier1 (LabClerk + Verifier) can |
+| EV-07a…b | TC-07 | Verified status; in-place edit blocked; change requires retract |
+| EV-08 | TC-08 | Result bound to sample ID (FP-0001) |
+| EV-09 | TC-09 | System-generated timestamp, no edit field |
+| EV-10 | TC-10 | Backup/recovery rationale (see TC-10 record) |
+| EV-11 | TC-11 | Individual login required |
+
+*The per-case execution records in `06-execution/` are the primary evidence; the screenshots
+support them.*

@@ -5,45 +5,46 @@
 | Field | Value |
 |---|---|
 | Document ID | VAL-008 |
-| Version | 2.0 |
+| Version | 3.0 |
 | Executor | Kareem A. Ojo |
-| Date | Nov 2026 |
+| Date | 01-Dec-2026 |
 
 ## Environment at execution
 
 - System: SENAITE LIMS 2.6.0
 - Deployment: Docker (environment re-established after DEV-01)
-- Executed by: `analyst1` (Analyst role) and admin, under individual logins
-- Browser: _record name + version_
-- Scenario: Oak Life Sciences Ltd (contract QC lab); client Fidson Pharm Limited (FPL-001);
-  sample Paracetamol 500 mg Tablets; analysis Assay (%)
+- Executed by: `analyst1` (Analyst), `verifier1` (LabClerk + Verifier) and `admin`, each under individual logins
+- Scenario: Oak Life Sciences Ltd (contract QC lab); client Happy Hills Pharma Ltd (HHP-001),
+  contact Lisa Chen; sample **FP-0001**, Client Sample ID Paracetamol 500 mg Tablets; analysis Assay (%)
+
+Objective evidence for each case is recorded in `06-execution/TC-0X-Execution-Result.md`.
 
 ## Activities executed
 
 | Ref | Activity | Outcome |
 |---|---|---|
 | IQ-01…06 | Installation Qualification | All passed — version 2.6.0 confirmed, containers up, application reachable, site created, admin access, platform confirmed |
-| Setup | Created client Fidson Pharm Limited (FPL-001), sample type, Assay service, roles | Configured successfully |
-| TC-01 | Audit trail on result change | Executed — old/new value, user, timestamp recorded; immutability checked manually (OBS-02 open) |
-| TC-02 | Self-verification control | Executed — same-user verification blocked |
-| TC-03 | No hard delete | Executed — only cancel/invalidate; record retained |
-| TC-04 | Audit-trail scope & immutability | Executed — create/change/verify logged; no UI to edit/disable |
-| TC-05 | Attribution | Executed — named user + timestamp on entries |
-| TC-06 | Role-based access | Executed — Analyst blocked from Verifier action |
-| TC-07 | No silent change after verification | Executed — change required retract → re-verification |
-| TC-08 | Sample binding | Executed — result bound to sample ID |
-| TC-09 | Timestamp integrity | Executed — system-generated, not editable |
-| TC-10 | Backup & recovery | Verified by rationale (infrastructure, GAMP Cat 1) |
-| TC-11 | Authentication | Executed — individual login required |
+| Setup | Created client Happy Hills Pharma Ltd (HHP-001), sample type, Assay service, roles | Configured successfully |
+| TC-01 | Audit trail on result change | **PASS** — result change via **retract** (original retained as *Retracted*), old/new value + user + timestamp recorded; reason-for-change not enforced → OBS-02 |
+| TC-02 | Self-verification control | **PASS** — self-verification disabled; same-user verification blocked |
+| TC-03 | No hard delete | **PASS** — only cancel/invalidate; record retained and recoverable (Reinstate) |
+| TC-04 | Audit-trail scope & immutability | **PASS** — create/change/verify logged; no UI to edit/disable |
+| TC-05 | Attribution | **PASS** — named user + timestamp (+ source IP) on entries |
+| TC-06 | Role-based access | **PASS** — Analyst blocked from Verifier action; `verifier1` required LabClerk + Verifier → OBS-03 |
+| TC-07 | No silent change after verification | **PASS** — verified result locked; change requires retract → re-verification |
+| TC-08 | Sample binding | **PASS** — result bound to sample ID |
+| TC-09 | Timestamp integrity | **PASS** — system-generated, not editable |
+| TC-10 | Backup & recovery | **PASS (rationale)** — infrastructure, GAMP Cat 1 |
+| TC-11 | Authentication | **PASS** — individual login required |
 | Observation | Security configuration | Automatic log-off = 0 (disabled) — OBS-01 (VAL-009) |
 
-## Automation (in progress)
+## Planned enhancement (post-validation)
 
-Automated re-execution of the high-risk data-integrity controls (OQ-AUD-001 for TC-01; access
-control for TC-06) in Python/Selenium. Framework and authenticated session verified; full
-automated run pending final locator confirmation. Companion automation repository.
+A repeatable Python/Selenium automation layer (CSA) for the high-risk audit-trail and
+access-control cases (OQ-AUD-001 for TC-01; access control for TC-06) is planned as a
+higher-assurance supplement to this executed manual evidence — not a replacement for it.
 
 ## Status
 
-Manual OQ complete for the defined scope. Automation layer in progress. Open items: OBS-01,
-OBS-02. DEV-01 resolved (VAL-009).
+**OQ complete — 11/11 cases executed and PASSED (0 deviations).** Open observations: OBS-01,
+OBS-02, OBS-03 (all production-hardening, no impact on outcome). DEV-01 resolved (VAL-009).
