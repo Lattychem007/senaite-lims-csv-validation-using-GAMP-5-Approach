@@ -33,7 +33,7 @@ production validation for a regulated client; scenario entities are illustrative
   result), in line with CSA critical thinking.
 - **Data integrity shown, not asserted** — an ALCOA+ assessment maps each principle to a
   control and a test.
-- **Honest execution** — OQ executed live against the running instance; all 11 cases passed with
+- **Honest execution**  OQ executed live against the running instance; all 11 cases passed with
   a per-case execution record; one deviation raised and closed; three observations open. The
   package documents what actually happened, including the open configuration findings.
 
